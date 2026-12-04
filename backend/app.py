@@ -110,8 +110,7 @@ def reset_demo():
 
 
 if __name__ == "__main__":
-    port = int(os.getenv("FLASK_PORT", "5000"))
-    info = dr_service.storage_info()
+port = int(os.getenv("PORT", os.getenv("FLASK_PORT", "5000")))    info = dr_service.storage_info()
     print("=" * 60)
     print("Cloud Disaster Recovery Backend Starting")
     print(f"Storage Mode : {info['storage_label']}")
