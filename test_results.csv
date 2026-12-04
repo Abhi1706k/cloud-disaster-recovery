@@ -1,0 +1,8 @@
+test_case_id,title,expected_result,actual_result,status
+TC-01,Add Records,All 5 records should appear in the dashboard.,Added 5 records; GET /api/records returned 5 records.,PASS
+TC-02,Create Backup,Backup should be created successfully with 5 records.,"HTTP 200; records_backed_up=5, time=2026-12-04 15:23:25 India Standard Time.",PASS
+TC-03,Add New Records,Total records should become 7.,Added 2 additional records; total_records=7.,PASS
+TC-04,Simulate Failure,"Primary storage should become unavailable, and the backup should remain intact.","primary_status=FAILED, backup_status=AVAILABLE, records_backed_up=5.",PASS
+TC-05,Restore Backup,The original 5 records should be recovered.,"primary_status=ACTIVE, records_recovered=5, recovery_time_ms=10.42 ms.",PASS
+TC-06,Verify Data Loss,"5 records should be recovered, and 2 records added after the backup should be reported as missing.","records_recovered=5, records_lost_since_last_backup=2, missing_ids=['CUST-106', 'CUST-107'].",PASS
+TC-07,Invalid Operation,The backend should reject the operation with a proper error message.,HTTP 503: Operation rejected: Primary storage is FAILED. Restore a backup before adding new records.,PASS

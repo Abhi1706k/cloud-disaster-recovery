@@ -1,0 +1,51 @@
+[
+  {
+    "test_case_id": "TC-01",
+    "title": "Add Records",
+    "expected_result": "All 5 records should appear in the dashboard.",
+    "actual_result": "Added 5 records; GET /api/records returned 5 records.",
+    "status": "PASS"
+  },
+  {
+    "test_case_id": "TC-02",
+    "title": "Create Backup",
+    "expected_result": "Backup should be created successfully with 5 records.",
+    "actual_result": "HTTP 200; records_backed_up=5, time=2026-12-04 15:23:25 India Standard Time.",
+    "status": "PASS"
+  },
+  {
+    "test_case_id": "TC-03",
+    "title": "Add New Records",
+    "expected_result": "Total records should become 7.",
+    "actual_result": "Added 2 additional records; total_records=7.",
+    "status": "PASS"
+  },
+  {
+    "test_case_id": "TC-04",
+    "title": "Simulate Failure",
+    "expected_result": "Primary storage should become unavailable, and the backup should remain intact.",
+    "actual_result": "primary_status=FAILED, backup_status=AVAILABLE, records_backed_up=5.",
+    "status": "PASS"
+  },
+  {
+    "test_case_id": "TC-05",
+    "title": "Restore Backup",
+    "expected_result": "The original 5 records should be recovered.",
+    "actual_result": "primary_status=ACTIVE, records_recovered=5, recovery_time_ms=10.42 ms.",
+    "status": "PASS"
+  },
+  {
+    "test_case_id": "TC-06",
+    "title": "Verify Data Loss",
+    "expected_result": "5 records should be recovered, and 2 records added after the backup should be reported as missing.",
+    "actual_result": "records_recovered=5, records_lost_since_last_backup=2, missing_ids=['CUST-106', 'CUST-107'].",
+    "status": "PASS"
+  },
+  {
+    "test_case_id": "TC-07",
+    "title": "Invalid Operation",
+    "expected_result": "The backend should reject the operation with a proper error message.",
+    "actual_result": "HTTP 503: Operation rejected: Primary storage is FAILED. Restore a backup before adding new records.",
+    "status": "PASS"
+  }
+]
